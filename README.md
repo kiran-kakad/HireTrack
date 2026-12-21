@@ -298,3 +298,34 @@ Software Development | Python | Backend Development
 
 - GitHub: https://github.com/kiran-kakad
 - LinkedIn: https://www.linkedin.com/in/kiran-kakad/
+
+## Application Screenshots
+
+### Homepage
+
+![HireTrack Homepage](screenshots/homepage.png)
+
+### Login Page
+
+![Login Page](screenshots/login.png)
+
+### Student Dashboard
+
+![Student Dashboard](screenshots/student-dashboard.png)
+
+### Job Discovery
+
+![Find Jobs](screenshots/find-jobs.png)
+
+### Application Tracking
+
+![My Applications](screenshots/my-applications.png)
+
+### Recruiter Dashboard
+
+![Recruiter Dashboard](screenshots/recruiter-dashboard.png)
+
+### Applicant Management
+
+![Applicant Management](screenshots/applicants.png)
+
