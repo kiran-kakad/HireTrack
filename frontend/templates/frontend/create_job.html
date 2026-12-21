@@ -1,0 +1,203 @@
+{% extends 'frontend/dashboard_base.html' %}
+{% load static %}
+
+{% block title %}Create Job | HireTrack{% endblock %}
+
+{% block role %}recruiter{% endblock %}
+
+{% block sidebar %}
+
+<a href="/recruiter/dashboard/" class="sidebar-link">
+    <i class="bi bi-grid"></i> Dashboard
+</a>
+
+<a href="/recruiter/jobs/create/" class="sidebar-link active">
+    <i class="bi bi-plus-circle"></i> Create Job
+</a>
+
+<span class="sidebar-link disabled">
+    <i class="bi bi-briefcase"></i> My Jobs
+</span>
+
+<span class="sidebar-link disabled">
+    <i class="bi bi-people"></i> Applicants
+</span>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="mb-4">
+
+    <h2 class="fw-bold">Create New Job</h2>
+
+    <p class="text-secondary">
+        Publish a new opportunity and find the right talent.
+    </p>
+
+</div>
+
+<div id="createJobMessage" role="alert" hidden></div>
+
+<div class="job-form-card">
+
+    <h5 class="fw-bold mb-4">Job Information</h5>
+
+    <form id="createJobForm">
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <label for="title" class="form-label">
+                    Job Title
+                </label>
+
+                <input type="text"
+                       id="title"
+                       class="form-control"
+                       placeholder="e.g. Python Developer"
+                       maxlength="200"
+                       required>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label for="company" class="form-label">
+                    Company Name
+                </label>
+
+                <input type="text"
+                       id="company"
+                       class="form-control"
+                       placeholder="Enter company name"
+                       maxlength="200"
+                       required>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label for="location" class="form-label">
+                    Location
+                </label>
+
+                <input type="text"
+                       id="location"
+                       class="form-control"
+                       placeholder="e.g. Pune"
+                       maxlength="200"
+                       required>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label for="salary" class="form-label">
+                    Salary
+                </label>
+
+                <input type="text"
+                       id="salary"
+                       class="form-control"
+                       placeholder="e.g. 5-8 LPA"
+                       maxlength="100"
+                       required>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label for="jobType" class="form-label">
+                    Job Type
+                </label>
+
+                <select id="jobType"
+                        class="form-select"
+                        required>
+
+                    <option value="">Select Job Type</option>
+                    <option value="full_time">Full Time</option>
+                    <option value="part_time">Part Time</option>
+                    <option value="internship">Internship</option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label for="skills" class="form-label">
+                    Required Skills
+                </label>
+
+                <input type="text"
+                       id="skills"
+                       class="form-control"
+                       placeholder="Python, Django, MySQL"
+                       required>
+
+            </div>
+
+            <div class="col-12">
+
+                <label for="description" class="form-label">
+                    Job Description
+                </label>
+
+                <textarea id="description"
+                          class="form-control"
+                          rows="6"
+                          placeholder="Describe the job responsibilities and requirements..."
+                          required></textarea>
+
+            </div>
+
+            <div class="col-12">
+
+                <div class="form-check">
+
+                    <input type="checkbox"
+                           id="isActive"
+                           class="form-check-input"
+                           checked>
+
+                    <label for="isActive"
+                           class="form-check-label">
+
+                        Publish job immediately
+
+                    </label>
+
+                </div>
+
+            </div>
+
+            <div class="col-12">
+
+                <button type="submit"
+                        class="btn btn-primary w-100">
+
+                    <i class="bi bi-plus-circle"></i>
+                    Publish Job
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{% static 'frontend/js/create_job.js' %}"></script>
+
+{% endblock %}

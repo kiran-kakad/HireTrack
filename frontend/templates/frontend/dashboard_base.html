@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Dashboard | HireTrack{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'frontend/css/style.css' %}">
+</head>
+
+<body data-role="{% block role %}{% endblock %}">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+
+            <h3 class="sidebar-brand">
+                <i class="bi bi-briefcase-fill"></i>
+                HireTrack
+            </h3>
+
+            <p class="sidebar-label">WORKSPACE</p>
+
+            <nav class="sidebar-menu">
+
+                {% block sidebar %}
+                {% endblock %}
+
+            </nav>
+
+            <button id="logoutButton" class="logout-button">
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+            </button>
+
+        </aside>
+
+        <!-- Main Dashboard -->
+        <div class="dashboard-main">
+
+            <header class="dashboard-header">
+
+                <h5 class="mb-0">Dashboard</h5>
+
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-person-circle fs-4"></i>
+                    <span id="headerUsername">Loading...</span>
+                </div>
+
+            </header>
+
+            <div class="dashboard-content">
+
+                <div id="dashboardMessage" role="alert" hidden></div>
+
+                {% block content %}
+                {% endblock %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'frontend/js/auth.js' %}"></script>
+    <script src="{% static 'frontend/js/dashboard.js' %}"></script>
+    {% block scripts %}
+{% endblock %}
+
+</body>
+</html>

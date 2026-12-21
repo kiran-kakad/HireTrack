@@ -1,0 +1,92 @@
+{% extends 'frontend/dashboard_base.html' %}
+
+{% block title %}Student Dashboard | HireTrack{% endblock %}
+
+{% block role %}student{% endblock %}
+
+{% block sidebar %}
+
+<a href="/student/dashboard/" class="sidebar-link active">
+    <i class="bi bi-grid"></i> Dashboard
+</a>
+
+<a href="/student/jobs/" class="sidebar-link">
+    <i class="bi bi-search"></i> Find Jobs
+</a>
+
+<a href="/student/applications/" class="sidebar-link">
+    <i class="bi bi-clipboard-check"></i> My Applications
+</a>
+
+<a href="/student/resume/" class="sidebar-link">
+    <i class="bi bi-file-earmark-pdf"></i> My Resume
+</a>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="mb-4">
+    <h2 class="fw-bold">
+        Welcome, <span id="welcomeUsername">Student</span>!
+    </h2>
+
+    <p class="text-secondary">
+        Here is an overview of your career journey.
+    </p>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-6 col-xl-4">
+        <div class="stat-card">
+            <i class="bi bi-clipboard-data stat-icon text-primary"></i>
+            <p>Total Applications</p>
+            <h2 id="totalApplications">--</h2>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+        <div class="stat-card">
+            <i class="bi bi-clock stat-icon text-warning"></i>
+            <p>Pending</p>
+            <h2 id="pendingApplications">--</h2>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+        <div class="stat-card">
+            <i class="bi bi-star stat-icon text-info"></i>
+            <p>Shortlisted</p>
+            <h2 id="shortlistedApplications">--</h2>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+        <div class="stat-card">
+            <i class="bi bi-check-circle stat-icon text-success"></i>
+            <p>Selected</p>
+            <h2 id="selectedApplications">--</h2>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+        <div class="stat-card">
+            <i class="bi bi-x-circle stat-icon text-danger"></i>
+            <p>Rejected</p>
+            <h2 id="rejectedApplications">--</h2>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+        <div class="stat-card">
+            <i class="bi bi-file-earmark-pdf stat-icon text-primary"></i>
+            <p>Resume Status</p>
+            <h2 id="resumeStatus" class="fs-4">--</h2>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

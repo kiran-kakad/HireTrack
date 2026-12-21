@@ -1,0 +1,131 @@
+{% extends 'frontend/dashboard_base.html' %}
+{% load static %}
+
+{% block title %}My Applications | HireTrack{% endblock %}
+
+{% block role %}student{% endblock %}
+
+{% block sidebar %}
+
+<a href="/student/dashboard/" class="sidebar-link">
+    <i class="bi bi-grid"></i> Dashboard
+</a>
+
+<a href="/student/jobs/" class="sidebar-link">
+    <i class="bi bi-search"></i> Find Jobs
+</a>
+
+<a href="/student/applications/" class="sidebar-link active">
+    <i class="bi bi-clipboard-check"></i> My Applications
+</a>
+
+<a href="/student/resume/" class="sidebar-link">
+    <i class="bi bi-file-earmark-pdf"></i> My Resume
+</a>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="mb-4">
+
+    <h2 class="fw-bold">My Applications</h2>
+
+    <p class="text-secondary">
+        Track your job applications and recruitment progress.
+    </p>
+
+</div>
+
+<!-- Application Summary -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <i class="bi bi-clipboard-data stat-icon text-primary"></i>
+            <p>Total Applications</p>
+            <h2 id="applicationTotal">--</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <i class="bi bi-star stat-icon text-info"></i>
+            <p>Shortlisted</p>
+            <h2 id="applicationShortlisted">--</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <i class="bi bi-check-circle stat-icon text-success"></i>
+            <p>Selected</p>
+            <h2 id="applicationSelected">--</h2>
+        </div>
+    </div>
+
+</div>
+
+<div id="applicationMessage" role="alert" hidden></div>
+
+<!-- Application History -->
+
+<div class="application-card">
+
+    <div class="d-flex flex-wrap justify-content-between
+                align-items-center gap-3 mb-4">
+
+        <h5 class="fw-bold mb-0">
+            Application History
+        </h5>
+
+        <select id="statusFilter"
+                class="form-select"
+                style="max-width: 200px;"
+                aria-label="Filter application status">
+
+            <option value="">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="shortlisted">Shortlisted</option>
+            <option value="selected">Selected</option>
+            <option value="rejected">Rejected</option>
+
+        </select>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table application-table">
+
+            <thead>
+                <tr>
+                    <th>Job Title</th>
+                    <th>Company</th>
+                    <th>Applied Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="applicationList"></tbody>
+
+        </table>
+
+    </div>
+
+    <p id="applicationCount" class="text-secondary mb-0">
+        Loading applications...
+    </p>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{% static 'frontend/js/applications.js' %}"></script>
+
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends 'frontend/dashboard_base.html' %}
+{% load static %}
+
+{% block title %}Find Jobs | HireTrack{% endblock %}
+
+{% block role %}student{% endblock %}
+
+{% block sidebar %}
+
+<a href="/student/dashboard/" class="sidebar-link">
+    <i class="bi bi-grid"></i> Dashboard
+</a>
+
+<a href="/student/jobs/" class="sidebar-link active">
+    <i class="bi bi-search"></i> Find Jobs
+</a>
+
+<a href="/student/applications/" class="sidebar-link">
+    <i class="bi bi-clipboard-check"></i> My Applications
+</a>
+
+<a href="/student/resume/" class="sidebar-link">
+    <i class="bi bi-file-earmark-pdf"></i> My Resume
+</a>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="mb-4">
+    <h2 class="fw-bold">Find Your Next Opportunity</h2>
+    <p class="text-secondary">
+        Explore available jobs and apply for suitable positions.
+    </p>
+</div>
+
+<!-- Search and Filters -->
+
+<div class="job-filter-card mb-4">
+
+    <form id="jobSearchForm">
+
+        <div class="row g-3">
+
+            <div class="col-lg-5">
+                <input type="text"
+                       id="jobSearch"
+                       class="form-control"
+                       placeholder="Job title, company or skills">
+            </div>
+
+            <div class="col-lg-3">
+                <input type="text"
+                       id="jobLocation"
+                       class="form-control"
+                       placeholder="Location">
+            </div>
+
+            <div class="col-lg-2">
+                <select id="jobType" class="form-select">
+                    <option value="">All Job Types</option>
+                    <option value="full_time">Full Time</option>
+                    <option value="part_time">Part Time</option>
+                    <option value="internship">Internship</option>
+                </select>
+            </div>
+
+            <div class="col-lg-2">
+                <button type="submit"
+                        class="btn btn-primary w-100">
+                    Search
+                </button>
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+<div id="jobMessage" role="alert" hidden></div>
+
+<p id="jobCount" class="text-secondary">
+    Loading jobs...
+</p>
+
+<!-- Jobs will be displayed here -->
+
+<div id="jobList" class="row g-4"></div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{% static 'frontend/js/jobs.js' %}"></script>
+
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends 'frontend/dashboard_base.html' %}
+
+{% block title %}Recruiter Dashboard | HireTrack{% endblock %}
+
+{% block role %}recruiter{% endblock %}
+
+{% block sidebar %}
+
+<a href="/recruiter/dashboard/" class="sidebar-link active">
+    <i class="bi bi-grid"></i> Dashboard
+</a>
+
+<a href="/recruiter/jobs/create/" class="sidebar-link">
+    <i class="bi bi-plus-circle"></i> Create Job
+</a>
+
+<a href="/recruiter/jobs/" class="sidebar-link">
+    <i class="bi bi-briefcase"></i> My Jobs
+</a>
+
+<a href="/recruiter/applicants/" class="sidebar-link">
+    <i class="bi bi-people"></i> Applicants
+</a>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="mb-4">
+
+    <h2 class="fw-bold">
+        Welcome, <span id="welcomeUsername">Recruiter</span>!
+    </h2>
+
+    <p class="text-secondary">
+        Manage your recruitment and hiring activities.
+    </p>
+
+</div>
+
+<h5 class="fw-bold mb-3">Job Statistics</h5>
+
+<div class="row g-4 mb-5">
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <i class="bi bi-briefcase stat-icon text-primary"></i>
+            <p>Total Jobs</p>
+            <h2 id="totalJobs">--</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <i class="bi bi-check-circle stat-icon text-success"></i>
+            <p>Active Jobs</p>
+            <h2 id="activeJobs">--</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <i class="bi bi-pause-circle stat-icon text-secondary"></i>
+            <p>Inactive Jobs</p>
+            <h2 id="inactiveJobs">--</h2>
+        </div>
+    </div>
+
+</div>
+
+<h5 class="fw-bold mb-3">Application Statistics</h5>
+
+<div class="row g-4">
+
+    <div class="col-md-6 col-xl-4">
+        <div class="stat-card">
+            <p>Total Applications</p>
+            <h2 id="totalApplications">--</h2>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+        <div class="stat-card">
+            <p>Pending</p>
+            <h2 id="pendingApplications" class="text-warning">--</h2>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+        <div class="stat-card">
+            <p>Shortlisted</p>
+            <h2 id="shortlistedApplications" class="text-info">--</h2>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+        <div class="stat-card">
+            <p>Selected</p>
+            <h2 id="selectedApplications" class="text-success">--</h2>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+        <div class="stat-card">
+            <p>Rejected</p>
+            <h2 id="rejectedApplications" class="text-danger">--</h2>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

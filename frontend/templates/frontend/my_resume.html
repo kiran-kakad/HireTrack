@@ -1,0 +1,141 @@
+{% extends 'frontend/dashboard_base.html' %}
+{% load static %}
+
+{% block title %}My Resume | HireTrack{% endblock %}
+
+{% block role %}student{% endblock %}
+
+{% block sidebar %}
+
+<a href="/student/dashboard/" class="sidebar-link">
+    <i class="bi bi-grid"></i> Dashboard
+</a>
+
+<a href="/student/jobs/" class="sidebar-link">
+    <i class="bi bi-search"></i> Find Jobs
+</a>
+
+<a href="/student/applications/" class="sidebar-link">
+    <i class="bi bi-clipboard-check"></i> My Applications
+</a>
+
+<a href="/student/resume/" class="sidebar-link active">
+    <i class="bi bi-file-earmark-pdf"></i> My Resume
+</a>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="mb-4">
+
+    <h2 class="fw-bold">My Resume</h2>
+
+    <p class="text-secondary">
+        Upload and manage your professional resume.
+    </p>
+
+</div>
+
+<div id="resumeMessage" role="alert" hidden></div>
+
+<div class="row g-4">
+
+    <!-- Current Resume -->
+
+    <div class="col-lg-5">
+
+        <div class="resume-card">
+
+            <h5 class="fw-bold mb-4">
+                Current Resume
+            </h5>
+
+            <div class="resume-file-icon">
+                <i class="bi bi-file-earmark-pdf"></i>
+            </div>
+
+            <h5>Your Resume</h5>
+
+            <p id="currentResumeStatus" class="text-secondary">
+                Checking resume status...
+            </p>
+
+            <button id="downloadResumeButton"
+                    class="btn btn-outline-primary w-100"
+                    disabled>
+
+                <i class="bi bi-download"></i>
+                Download Resume
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Upload Resume -->
+
+    <div class="col-lg-7">
+
+        <div class="resume-card">
+
+            <h5 class="fw-bold mb-4">
+                Upload or Replace Resume
+            </h5>
+
+            <form id="resumeForm">
+
+                <div class="resume-upload-area">
+
+                    <i class="bi bi-cloud-arrow-up upload-icon"></i>
+
+                    <h5>Choose your resume</h5>
+
+                    <p class="text-secondary">
+                        PDF format only. Maximum size: 5 MB.
+                    </p>
+
+                    <input type="file"
+                           id="resumeFile"
+                           class="form-control"
+                           accept=".pdf,application/pdf"
+                           aria-label="Choose PDF resume"
+                           required>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary w-100 mt-4">
+
+                    <i class="bi bi-upload"></i>
+                    Upload Resume
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="mt-4 text-secondary">
+
+    <i class="bi bi-shield-check"></i>
+
+    Your resume is protected by authenticated access.
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{% static 'frontend/js/resume.js' %}"></script>
+
+{% endblock %}

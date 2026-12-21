@@ -1,0 +1,121 @@
+{% extends 'frontend/dashboard_base.html' %}
+{% load static %}
+
+{% block title %}Applicants | HireTrack{% endblock %}
+
+{% block role %}recruiter{% endblock %}
+
+{% block sidebar %}
+
+<a href="/recruiter/dashboard/" class="sidebar-link">
+    <i class="bi bi-grid"></i> Dashboard
+</a>
+
+<a href="/recruiter/jobs/create/" class="sidebar-link">
+    <i class="bi bi-plus-circle"></i> Create Job
+</a>
+
+<a href="/recruiter/jobs/" class="sidebar-link">
+    <i class="bi bi-briefcase"></i> My Jobs
+</a>
+
+<a href="/recruiter/applicants/" class="sidebar-link active">
+    <i class="bi bi-people"></i> Applicants
+</a>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="mb-4">
+
+    <h2 class="fw-bold">Manage Applicants</h2>
+
+    <p class="text-secondary">
+        Review candidates and manage recruitment progress.
+    </p>
+
+</div>
+
+
+<!-- Job Selection -->
+
+<div class="applicant-card mb-4">
+
+    <label for="applicantJobSelect" class="form-label fw-bold">
+        Select Job
+    </label>
+
+    <select id="applicantJobSelect" class="form-select">
+
+        <option value="">Loading jobs...</option>
+
+    </select>
+
+</div>
+
+
+<!-- Applicant Statistics -->
+
+<div class="row g-3 mb-4">
+
+    <div class="col-6 col-lg">
+        <div class="stat-card">
+            <p>Total Applicants</p>
+            <h2 id="applicantTotal">0</h2>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg">
+        <div class="stat-card">
+            <p>Pending</p>
+            <h2 id="applicantPending" class="text-warning">0</h2>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg">
+        <div class="stat-card">
+            <p>Shortlisted</p>
+            <h2 id="applicantShortlisted" class="text-primary">0</h2>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg">
+        <div class="stat-card">
+            <p>Selected</p>
+            <h2 id="applicantSelected" class="text-success">0</h2>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg">
+        <div class="stat-card">
+            <p>Rejected</p>
+            <h2 id="applicantRejected" class="text-danger">0</h2>
+        </div>
+    </div>
+
+</div>
+
+
+<div id="applicantMessage" role="alert" hidden></div>
+
+
+<!-- Applicant List -->
+
+<div id="applicantList" class="d-flex flex-column gap-3">
+
+    <p class="text-secondary">
+        Select a job to view its applicants.
+    </p>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{% static 'frontend/js/applicants.js' %}"></script>
+
+{% endblock %}
