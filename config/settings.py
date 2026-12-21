@@ -1,7 +1,9 @@
+
 from pathlib import Path
 import os
 from dotenv import load_dotenv
 from datetime import timedelta
+import dj_database_url
 
 
 # Base directory
@@ -9,6 +11,11 @@ from datetime import timedelta
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 load_dotenv(BASE_DIR / '.env')
+
+
+# Deployment environment
+
+IS_RENDER = os.getenv('RENDER', 'false').lower() == 'true'
 
 
 # Security configuration
@@ -26,6 +33,18 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
+RENDER_EXTERNAL_HOSTNAME = os.getenv('RENDER_EXTERNAL_HOSTNAME')
+
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
+CSRF_TRUSTED_ORIGINS = []
+
+if RENDER_EXTERNAL_HOSTNAME:
+    CSRF_TRUSTED_ORIGINS.append(
+        f'https://{RENDER_EXTERNAL_HOSTNAME}'
+    )
+
 
 # Application definition
 
@@ -42,6 +61,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework_simplejwt.token_blacklist',
     'django_filters',
+    'storages',
 
     # HireTrack applications
 
@@ -56,6 +76,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -94,29 +115,46 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 
 
-# MySQL database configuration
+# Database configuration
+# PostgreSQL for cloud deployment
+# MySQL for local development
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
+DATABASE_URL = os.getenv('DATABASE_URL')
 
-        'NAME': os.environ['DB_NAME'],
+if DATABASE_URL:
 
-        'USER': os.environ['DB_USER'],
-
-        'PASSWORD': os.environ['DB_PASSWORD'],
-
-        'HOST': os.environ['DB_HOST'],
-
-        'PORT': os.environ['DB_PORT'],
-
-        'OPTIONS': {
-            'charset': 'utf8mb4',
-
-            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-        },
+    DATABASES = {
+        'default': dj_database_url.parse(
+            DATABASE_URL,
+            conn_max_age=60,
+            conn_health_checks=True,
+            ssl_require=True,
+        )
     }
-}
+
+else:
+
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.mysql',
+
+            'NAME': os.environ['DB_NAME'],
+
+            'USER': os.environ['DB_USER'],
+
+            'PASSWORD': os.environ['DB_PASSWORD'],
+
+            'HOST': os.environ['DB_HOST'],
+
+            'PORT': os.environ['DB_PORT'],
+
+            'OPTIONS': {
+                'charset': 'utf8mb4',
+
+                'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+            },
+        }
+    }
 
 
 # Password validation
@@ -159,11 +197,64 @@ STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
-# Private media files
+# Local media files
 
 MEDIA_URL = '/media/'
 
 MEDIA_ROOT = BASE_DIR / 'media'
+
+
+# Cloud storage configuration
+
+USE_CLOUD_STORAGE = (
+    os.getenv('USE_CLOUD_STORAGE', 'False').lower() == 'true'
+)
+
+
+# Default storage configuration
+
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+    },
+}
+
+
+# Supabase S3-compatible private storage
+
+if USE_CLOUD_STORAGE:
+
+    STORAGES['default'] = {
+        'BACKEND': 'storages.backends.s3.S3Storage',
+
+        'OPTIONS': {
+            'access_key': os.environ['AWS_ACCESS_KEY_ID'],
+
+            'secret_key': os.environ['AWS_SECRET_ACCESS_KEY'],
+
+            'bucket_name': os.environ['AWS_STORAGE_BUCKET_NAME'],
+
+            'endpoint_url': os.environ['AWS_S3_ENDPOINT_URL'],
+
+            'region_name': os.environ['AWS_S3_REGION_NAME'],
+
+            'signature_version': 's3v4',
+
+            'addressing_style': 'path',
+
+            'default_acl': None,
+
+            'file_overwrite': False,
+
+            'querystring_auth': True,
+
+            'querystring_expire': 300,
+        },
+    }
 
 
 # Django REST Framework
@@ -215,8 +306,15 @@ CSRF_COOKIE_SAMESITE = 'Lax'
 # HTTPS security configuration
 
 SECURE_HTTPS = (
-    os.getenv('SECURE_HTTPS', 'False').lower() == 'true'
+    IS_RENDER
+    or os.getenv('SECURE_HTTPS', 'False').lower() == 'true'
 )
+
+if IS_RENDER:
+    SECURE_PROXY_SSL_HEADER = (
+        'HTTP_X_FORWARDED_PROTO',
+        'https'
+    )
 
 SECURE_SSL_REDIRECT = SECURE_HTTPS
 
@@ -225,6 +323,7 @@ SESSION_COOKIE_SECURE = SECURE_HTTPS
 CSRF_COOKIE_SECURE = SECURE_HTTPS
 
 SECURE_HSTS_SECONDS = 31536000 if SECURE_HTTPS else 0
+
 
 # JWT security configuration
 
